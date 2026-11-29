@@ -65,22 +65,26 @@ import java.util.Scanner;
  * 3. Recorrer mediante un for los posibles divisores desde 1 hasta el menor de ambos números.
  * 4. Comprobar si cada candidato divide exactamente a los dos números.
  * 5. Si es así, guardar ese candidato en mcd.
+ *
  * La condición matemática fundamental es:
  * if (a % i == 0 && b % i == 0) {
  *     mcd = i;
  * }
+ *
  * ------------------------------------------------
  * mcm
  * ------------------------------------------------
  * 1. Para calcular el mcm antes se necesita el MCD.
  * La condición matemática fundamental es:
  * mcm = (a / mcd) * b;
+ *
  * ================================================
  *
  * 2. ECUACIONES DE SEGUNDO GRADO
  *
  * ================================================
  * de la forma ax² + bx + c = 0
+ *
  * ================================================
  *
  * 3. NUMERO PERFECTO
@@ -93,9 +97,38 @@ import java.util.Scanner;
  * La parte matemática fundamental es:
  * if (numero % i == 0) {
  *     suma += i;
- * * ================================================
  *
- * 4. TEOREMA DE PITÁGORAS / HIPOTENUSA
+ * ================================================
+ *
+ * 4. SERIE FIBONACCI
+ *
+ * ================================================
+ *
+ * Cada término se obtiene sumando los dos anteriores.
+ *
+ * Serie: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34...
+ *
+ * Fórmula matemática:
+ * F(n) = F(n-1) + F(n-2)
+ *
+ * Valores iniciales:
+ * F(0) = 0
+ * F(1) = 1
+ *
+ * Variables necesarias:
+ * anterior = 0;  // Primer término
+ * actual = 1;    // Segundo término
+ * resultado;     // Suma de los dos anteriores
+ *
+ * La parte matemática fundamental es:
+ *
+ * resultado = anterior + actual;
+ * anterior = actual;
+ * actual = resultado;
+ *
+ * ================================================
+ *
+ * 5. TEOREMA DE PITÁGORAS / HIPOTENUSA
  *
  * ================================================
  * Fórmula:  a² = b² + c²  ⇒  c² = a² + b²  ⇒  c = √(a² + b²)
@@ -103,6 +136,7 @@ import java.util.Scanner;
  * Java:  double c = Math.sqrt(a * a + b * b);
  *
  * Nota: a y b son los catetos de un triángulo rectángulo. También existe Math.hypot(a, b).
+ *
  * ================================================
  *
  * AREA DE FIGURAS PLANAS:
@@ -143,6 +177,7 @@ import java.util.Scanner;
  * Polígono regular
  * Perímetro: n·l | Área: (P·apotema)/2
  * n * l  |  P * apotema / 2.0
+ *
  * ================================================
  *
  * AREA DE FIGURAS PLANAS:
@@ -174,16 +209,17 @@ import java.util.Scanner;
  *
  * ================================================
  *
- * AREA DE FIGURAS PLANAS:
+ * PORCENTAJES:
  *
  * ================================================
  * Lo que pide el ejercicio                         Fórmula
- * Importe descontado                               precio * porcentaje / 100
- * Precio con descuento                             precio * (1 - porcentaje / 100)
+ * -------------------------------------------------------------------------------------
+ * Calcular cuánto dinero se descuenta              precio * porcentaje / 100
+ * Precio con descuento aplicado                    precio * (1 - porcentaje / 100)
  * Porcentaje descontado                            (original - final) * 100 / original
- * Precio original antes del descuento              final / (1 - porcentaje / 100)
- * Importe de una subida                            valor * porcentaje / 100
- * Precio con aumento                               valor * (1 + porcentaje / 100)
+ * Precio original antes del descuento              precioFinal * 100 / (100 - porcentaje)
+ * Cuánto dinero aumenta                            valor * porcentaje / 100
+ * Cuánto queda después del aumento                 valor * (1 + porcentaje / 100)
  * Dos descuentos seguidos                          precio * (1 - p1/100) * (1 - p2/100)
  * Añadir IVA                                       precio * (1 + iva/100)
  * Quitar IVA                                       precioConIVA / (1 + iva/100)
@@ -299,8 +335,40 @@ public class FormulasMatematicas {
             }
         }
 
+        System.out.println();
+        System.out.println("=============================================================");
+        System.out.println("=============================================================");
+        System.out.println();
 
+        System.out.println("4.");
+        System.out.println("=== SERIE FIBONACCI ===");
 
+        int n;
+        long anterior, actual, resultado;
+
+        System.out.println("::: Serie Fibonacci :::");
+        System.out.println("¿Hasta que índice quieres llegar?");
+        n = sc.nextInt();
+
+        resultado = 0;
+        anterior = 0;
+        actual = 1;
+
+        for (int i = 0; i < n; i++) {
+
+            if (i == 0) {
+                resultado = 0;
+            } else if (i == 1) {
+                resultado = 1;
+            } else {
+                resultado = anterior + actual;
+
+                anterior = actual;
+                actual = resultado;
+            }
+
+            System.out.print(resultado + " ");
+        }
 
     } // main
 

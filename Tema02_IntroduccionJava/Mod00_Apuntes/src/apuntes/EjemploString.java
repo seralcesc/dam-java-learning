@@ -88,6 +88,8 @@ public class EjemploString {
         System.out.println("¿Está vacía?: " + vacia.isEmpty());
         System.out.println("¿Solo hay espacios?: " + "   ".isBlank());
         // isEmpty(): longitud 0. isBlank(): vacía o solo espacios en blanco.
+        // El método sc.next() no permite introducir espacios en blanco, asi que no reconoce el
+        // texto vacio
 
         //11. CONSTRUIR TEXTO A PARTIR DE CARACTERES
         System.out.println("\n11. CONCATENAR CARACTERES");

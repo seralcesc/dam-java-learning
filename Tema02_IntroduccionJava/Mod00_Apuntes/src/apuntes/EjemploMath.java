@@ -90,7 +90,7 @@ public class EjemploMath {
                 + "aleatorio entre 1 y 100 = " + aleatorio);
         System.out.println("Para establecer rangos, creamos las variables min y max"
                 + "y llevamos a cabo la siguiente expresión:");
-        System.out.println("(int) (Math.random() * (max - min + 1)) + min;");
+        System.out.println("(int) (Math.random() * (max - min + 1)) + min");
 
         //        Elemento                      Función
         //      Math.random()           Genera un decimal entre 0 y 1 (sin incluir 1)
