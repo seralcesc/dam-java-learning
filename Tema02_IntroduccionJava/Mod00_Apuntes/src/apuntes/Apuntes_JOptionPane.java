@@ -102,7 +102,7 @@ import javax.swing.JOptionPane;
  * excepciones, céntrate primero en las líneas parseInt y
  * parseDouble; el manejo de errores puede quedar pendiente.
  */
-public class Apuntes_JOptionPane_Java {
+public class Apuntes_JOptionPane {
 
     public static void main(String[] args) {
         String nombre = JOptionPane.showInputDialog(null, "Introduce tu nombre:");
