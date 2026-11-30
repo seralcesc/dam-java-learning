@@ -6,9 +6,7 @@
 ![Status](https://img.shields.io/badge/Status-En%20desarrollo-FF003C)
 ![GitHub](https://img.shields.io/badge/Git-GitHub-181717?logo=github&logoColor=white)
 
-Repositorio de aprendizaje donde documento ejercicios, prácticas y ejemplos realizados durante el módulo profesional de **Programación** del Ciclo Formativo de Grado Superior de **Desarrollo de Aplicaciones Multiplataforma (DAM)**.
-
-Incluye los primeros trabajos de **fundamentos de programación, diagramas de flujo y pseudocódigo**, así como los ejercicios posteriores desarrollados en **Java**. Su objetivo es conservar un registro ordenado de los contenidos trabajados y mostrar mi evolución como desarrollador.
+Este repositorio reúne ejercicios, prácticas y apuntes del módulo de **Programación** del Ciclo Formativo de Grado Superior de **Desarrollo de Aplicaciones Multiplataforma (DAM)**. El primer tema aborda los fundamentos de programación mediante diagramas de flujo y pseudocódigo. El segundo incluye ejemplos y ejercicios de Java organizados en proyectos de NetBeans.
 
 ---
 
@@ -19,7 +17,7 @@ Incluye los primeros trabajos de **fundamentos de programación, diagramas de fl
 - Aplicar los conceptos mediante relaciones de ejercicios y prácticas.
 - Mejorar la organización, legibilidad y mantenibilidad del código.
 - Conservar apuntes y ejemplos ejecutables como material de consulta.
-- Documentar mi evolución durante el aprendizaje.
+- Documentar la progresión de los contenidos a lo largo del curso.
 - Utilizar Git y GitHub como parte habitual del flujo de trabajo entre distintos equipos.
 
 ---
@@ -42,16 +40,22 @@ Los materiales de esta etapa se conservan en sus formatos originales: `.psc`, `.
 
 | Proyecto | Contenido y organización |
 |---|---|
-| [Mod00_Apuntes](Tema02_IntroduccionJava/Mod00_Apuntes/src/apuntes/) | Ejemplos de variables, operadores, conversiones, entrada con `Scanner`, formato de salida, `Math`, aleatoriedad, cadenas y tratamiento básico de excepciones. |
+| [Mod00_Apuntes](Tema02_IntroduccionJava/Mod00_Apuntes/src/apuntes/) | Ejemplos de variables, operadores, conversiones, cadenas, `Scanner`, `JOptionPane` y formato de salida. Incluye bucles y figuras, fórmulas matemáticas, uso de `Math`, aleatoriedad y manejo básico de excepciones. |
 | [Mod04_IntroduccionJavaCondicionales](Tema02_IntroduccionJava/Mod04_IntroduccionJavaCondicionales/src/ejercicios/) | 18 ejercicios de introducción a Java y condicionales, en el paquete `ejercicios`. |
-| [Mod05_Bucles](Tema02_IntroduccionJava/Mod05_Bucles/src/) | Relación A y ejercicios complementarios para practicar bucles, razonamiento algorítmico y tratamiento de cadenas. |
+| [Mod05_Bucles](Tema02_IntroduccionJava/Mod05_Bucles/src/) | Relaciones de ejercicios, simulacros y ejercicios de examen sobre bucles y razonamiento algorítmico. |
 
 **Mod00_Apuntes** es un proyecto de consulta que complementa los ejercicios de la asignatura.
 
-En **Mod05_Bucles** se distinguen dos paquetes:
+#### Paquetes de Mod05_Bucles
 
-- [`relaciona`](Tema02_IntroduccionJava/Mod05_Bucles/src/relaciona/): ejercicios 01–14, con dos variantes del ejercicio 13 (`Ejer13a.java` y `Ejer13b.java`).
-- [`complementarios`](Tema02_IntroduccionJava/Mod05_Bucles/src/complementarios/): ejercicios 01–16.
+| Paquete | Material disponible |
+|---|---|
+| [`relaciona`](Tema02_IntroduccionJava/Mod05_Bucles/src/relaciona/) | Relación A, ejercicios 01–14. El ejercicio 13 tiene dos variantes, `Ejer13a.java` y `Ejer13b.java`. |
+| [`complementarios`](Tema02_IntroduccionJava/Mod05_Bucles/src/complementarios/) | Ejercicios complementarios 01–21. |
+| [`fernando`](Tema02_IntroduccionJava/Mod05_Bucles/src/fernando/) | Ejercicios 01–39, con variantes adicionales en los ejercicios 11, 12, 13, 14 y 39. |
+| [`fernando2`](Tema02_IntroduccionJava/Mod05_Bucles/src/fernando2/) | Segunda serie de ejercicios, del 01 al 05. |
+| [`simulacros`](Tema02_IntroduccionJava/Mod05_Bucles/src/simulacros/) | Diez ejercicios de simulacro. |
+| [`examen`](Tema02_IntroduccionJava/Mod05_Bucles/src/examen/) | Cuatro ejercicios de examen y el documento [`examen.docx`](Tema02_IntroduccionJava/Mod05_Bucles/src/examen/examen.docx). |
 
 Se incorporarán nuevos temas y módulos conforme avance el curso.
 
@@ -92,7 +96,11 @@ dam-java-learning/
         ├── nbproject/
         ├── src/
         │   ├── relaciona/
-        │   └── complementarios/
+        │   ├── complementarios/
+        │   ├── fernando/
+        │   ├── fernando2/
+        │   ├── simulacros/
+        │   └── examen/
         ├── build.xml
         └── manifest.mf
 ```
@@ -118,15 +126,15 @@ Los ejercicios incluyen cabeceras con su identificación y enunciado. Los ejempl
 
 1. Clonar el repositorio en el ordenador.
 2. Abrir NetBeans y seleccionar **File → Open Project**.
-3. Elegir la carpeta del proyecto que se desea trabajar: `Mod00_Apuntes`, `Mod04_IntroduccionJavaCondicionales` o `Mod05_Bucles`, dentro de `Tema02_IntroduccionJava`.
+3. Dentro de `Tema02_IntroduccionJava`, elegir la carpeta del proyecto que contiene `build.xml` y `nbproject/`. Los tres proyectos disponibles son `Mod00_Apuntes`, `Mod04_IntroduccionJavaCondicionales` y `Mod05_Bucles`.
 4. Comprobar que el proyecto tiene configurado el **JDK 21**.
 5. Abrir una clase con método `main` y ejecutarla con **Run File** (`Shift + F6`).
 
-Se abre la carpeta del proyecto concreto, que contiene `build.xml` y `nbproject/`. Cada ejercicio se puede ejecutar por separado, sin cambiar la clase principal del proyecto.
+Cada ejercicio se puede ejecutar por separado, sin cambiar la clase principal del proyecto.
 
 Los archivos `.psc` del primer tema se pueden abrir con PSeInt. Los diagramas y documentos se consultan con un visor compatible.
 
-Las entregas al profesor se realizan con los archivos solicitados. Si se compilan clases Java fuera de NetBeans, debe respetarse su declaración `package` y la estructura de carpetas correspondiente.
+Para compilar las clases fuera de NetBeans, hay que respetar la declaración `package` y su estructura de carpetas.
 
 ---
 
@@ -156,7 +164,7 @@ El repositorio se clona una vez en cada ordenador. Después, los cambios se comp
 3. **Al terminar:** revisar los cambios y crear un **commit** con un mensaje descriptivo.
 4. **Antes de cambiar de equipo:** pulsar **Push origin** para enviar los commits a GitHub.
 
-El commit registra los cambios localmente; el push permite recuperarlos desde el otro ordenador.
+El **commit** registra los cambios en el equipo local. **Push origin** los envía a GitHub y **Pull origin** los incorpora en el otro equipo.
 
 ---
 
@@ -172,7 +180,7 @@ El repositorio recoge los ejercicios y materiales incorporados hasta el momento 
 
 Este repositorio tiene una **finalidad educativa**.
 
-Los materiales reflejan distintas etapas del aprendizaje e incluyen ejercicios propios y ejemplos de consulta trabajados durante la formación. Las soluciones pueden revisarse y mejorar conforme se incorporen nuevos conocimientos; su presencia no implica que sean definitivas.
+Los materiales reflejan distintas etapas del aprendizaje e incluyen ejercicios propios y ejemplos de consulta trabajados durante la formación. Las soluciones se revisan a medida que se incorporan nuevos conocimientos.
 
 ---
 
