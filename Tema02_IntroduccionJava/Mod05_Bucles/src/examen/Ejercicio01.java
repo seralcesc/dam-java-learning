@@ -1,9 +1,11 @@
+package examen;
+
 import java.util.Scanner;
 
 /**
  * ========== PROGRAMACIÓN / JAVA ==========
  *
- * RELACIÓN: [EXAMEN] 
+ * RELACIÓN: [EXAMEN]
  * EJERCICIO: [01]
  *
  * AUTOR: Sergio Alcántara Escudero FECHA: 30 nov 2026
@@ -11,48 +13,48 @@ import java.util.Scanner;
  */
 public class Ejercicio01 {
 
-	/**
-	 * @param args
-	 */
-	public static void main(String[] args) {
+    public static void main(String[] args) {
 
-		Scanner sc = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-		int altura, opcion;
-		double cateto1, cateto2, hipotenusa, resultado;
+        System.out.println("::: Cálculos sobre un triángulo rectángulo :::");
+        System.out.println("1. Introducir los dos catetos");
+        System.out.println("2. Introducir un cateto y la hipotenusa");
+        System.out.print("Elige una opción: ");
+        int opcion = sc.nextInt();
 
-		System.out.println("::: Cálculos sobre un triángulo :::");
-		System.out.println("Introduce los datos que conozcas:");
-		System.out.println("Elige una opción (1.Dos catetos | 2. Cateto e hipotenusa");
-		opcion = sc.nextInt();
+        if (opcion < 1 || opcion > 2) {
+            System.out.println("Opción inválida.");
+        } else if (opcion == 1) {
+            System.out.print("Introduce el primer cateto: ");
+            double cateto1 = sc.nextDouble();
+            System.out.print("Introduce el segundo cateto: ");
+            double cateto2 = sc.nextDouble();
 
-		if (opcion < 1 || opcion > 2) {
-			System.out.println("Opción inválida.");
-		} else if (opcion == 1) {
-			System.out.println("Introduce el valor del cateto 1: ");
-			cateto1 = sc.nextDouble();
-			System.out.println("Introduce el valor del cateto 2: ");
-			cateto2 = sc.nextDouble();
-			if (cateto1 < 1 || cateto2 < 1) {
-				System.out.println("Datos introducidos incorrectos");
-			} else {
-				resultado = Math.sqrt(Math.pow(cateto2, 2)+ Math.pow(cateto1, 2));
-				System.out.printf("Resultado = %.2f%n", resultado);
-			}
-		} else {
-			System.out.println("Introduce el valor del cateto: ");
-			cateto1 = sc.nextDouble();
-			System.out.println("Introduce el valor de la hipotenusa: ");
-			cateto2 = sc.nextDouble();
-			if (cateto1 < 1 || cateto2 < 1 || cateto2 < cateto1) {
-				System.out.println("El triángulo no es válido.");
-			} else {
-				resultado = Math.sqrt(Math.pow(cateto2, 2)+ Math.pow(cateto1, 2));
-				System.out.printf("Resultado = %.2f%n", resultado);
-			}
-		}
-		System.out.println("Fin del programa.");
+            if (cateto1 <= 0 || cateto2 <= 0) {
+                System.out.println("Los lados deben ser mayores que cero.");
+            } else {
+                double hipotenusa = Math.sqrt(Math.pow(cateto1, 2) + Math.pow(cateto2, 2));
+                System.out.printf("Hipotenusa = %.2f%n", hipotenusa);
+            }
+        } else {
+            System.out.print("Introduce el cateto conocido: ");
+            double cateto1 = sc.nextDouble();
+            System.out.print("Introduce la hipotenusa: ");
+            double hipotenusa = sc.nextDouble();
 
-	}
+            if (cateto1 <= 0 || hipotenusa <= 0) {
+                System.out.println("Los lados deben ser mayores que cero.");
+            } else if (hipotenusa <= cateto1) {
+                System.out.println("Triángulo no válido: la hipotenusa debe ser mayor que el cateto.");
+            } else {
+                double cateto2 = Math.sqrt(Math.pow(hipotenusa, 2) - Math.pow(cateto1, 2));
+                System.out.printf("Cateto restante = %.2f%n", cateto2);
+            }
+        }
 
+        System.out.println("Fin del programa.");
+
+    }
+    
 }

@@ -1,3 +1,5 @@
+package examen;
+
 import java.util.Scanner;
 
 /**
@@ -18,17 +20,17 @@ public class Ejercicio03 {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		Scanner sc = new Scanner(System.in);
-		
+
 		int suma, numero, cont;
 		final int MULTIPLO = 5;
-		
+
 		suma = 0;
 		cont = 0;
-		
+
 		System.out.printf("::: CONTADOR DE MÚLTIPLOS DE %d :::%n", MULTIPLO);
 		System.out.println("Introduce hasta qué número llegar: ");
 		numero = sc.nextInt();
-		
+
 		if (numero < 1) {
 			System.out.println("Error. El número debe ser mayor que 0.");
 		} else {
