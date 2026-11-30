@@ -28,7 +28,7 @@ public class EjemploScanner {
         char caracter;
         boolean logico;
 
-        //Declaramos un objeto Scanner y lo instanciamos
+        //Se crea un Scanner para leer la entrada estándar.
         //Previamente hay que importar la clase java.util.Scanner
         Scanner sc=new Scanner(System.in);
 

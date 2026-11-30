@@ -19,7 +19,7 @@ import java.util.Scanner;
  *   9. Triángulo decreciente a la izquierda, hueco
  *  10. Triángulo decreciente a la derecha, hueco
  *
- * EXTRA (las pirámides que hemos visto después):
+ * PIRÁMIDES
  *  11. Pirámide rellena
  *  12. Pirámide hueca
  *  13. Pirámide invertida rellena
@@ -51,15 +51,15 @@ import java.util.Scanner;
  * - Hueco: símbolo solo en los bordes; en el resto, dos espacios.
  * - Pirámide: (altura - i) bloques de espacios y (2 * i - 1) símbolos.
  *
- * IMPORTANTE: imprimimos el símbolo seguido de un espacio ("* ").
+ * Cada símbolo se imprime seguido de un espacio ("* ").
  * Por eso cada espacio vacío se representa con DOS espacios ("  ").
  * Se pide un único carácter para conservar la alineación.
  *
  * ================================================================
  * CÓMO UTILIZAR ESTOS APUNTES
  * ================================================================
- * Ejecuta el archivo, elige una figura del menú y compara cada dibujo
- * con su bloque de código. Cada case contiene su propio algoritmo.
+ * Al seleccionar una figura en el menú, se muestra su dibujo en la consola.
+ * El case correspondiente contiene el algoritmo que genera cada fila.
  * No se usan arrays, métodos auxiliares ni programación orientada a objetos.
  */
 public class FigurasBucles {
@@ -201,7 +201,7 @@ public class FigurasBucles {
                     case 5:
                         /* TRIÁNGULO DECRECIENTE IZQUIERDA - RELLENO
                          * i disminuye: altura, altura-1, ... 1.
-                         * Seguimos imprimiendo i símbolos por fila.
+                         * El bucle interior imprime i símbolos por fila.
                          */
                         for (int i = altura; i >= 1; i--) {
                             for (int j = 1; j <= i; j++) {
@@ -230,7 +230,7 @@ public class FigurasBucles {
                     case 7:
                         /* TRIÁNGULO CRECIENTE IZQUIERDA - HUECO
                          * El bucle es igual que en el caso 3.
-                         * Ahora solo dibujamos:
+                         * Los símbolos se dibujan en estas posiciones:
                          *   j == 1      lado vertical izquierdo
                          *   j == i      lado diagonal derecho
                          *   i == altura base inferior completa
@@ -379,7 +379,7 @@ public class FigurasBucles {
                         break;
 
                     default:
-                        // No se llega aquí porque validamos opcion antes.
+                        // La validación de opcion antes del switch impide llegar a este caso.
                         break;
                 }
             }

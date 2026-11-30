@@ -31,7 +31,7 @@ public class EjemploMath {
         System.out.println("e = " + e);
 
 
-        //Inicializo a y b
+        //Valores iniciales de a y b
         a = 16.5;
         b = 4.2234;
 

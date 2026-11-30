@@ -38,7 +38,7 @@ https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Formatter
 public class EjemploFormat {
 
     public static void main(String[] args) {
-        //Utilizaremos String.format() fundamentalmente para números
+        //Los ejemplos numéricos muestran cómo dar formato a un valor con String.format().
         // %d formatea un valor entero en base decimal; no extrae la parte entera.
         // %f formatea un float/double completo en notación decimal.
         // Sin precisión explícita, %f muestra seis cifras decimales.
@@ -55,7 +55,7 @@ public class EjemploFormat {
         double precio = 1234.5;
 
         //EJEMPLO DE USO DE NÚMEROS ENTEROS
-        //Podemos indicarle a %d que queremos rellenar con 0 o blancos
+        //Con %4d se rellena a la izquierda con espacios hasta un ancho de 4. Con %04d se usan ceros.
         System.out.println("--- EJEMPLO CON NÚMEROS ENTEROS ---");
         System.out.println("\nImpresión del entero sin String.format()");
         System.out.println(entero);
