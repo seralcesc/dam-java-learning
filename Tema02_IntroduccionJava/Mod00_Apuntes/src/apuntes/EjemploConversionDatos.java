@@ -35,11 +35,11 @@ public class EjemploConversionDatos {
 
         //1. CONVERSIÓN DE ENSANCHAMIENTO (conversión implícita)
         //Un int se puede convertir automáticamente a double.
-        //Al dividir por 3.0 hacemos una división decimal.
+        //Al dividir por 3.0, la división se realiza en double.
         media = (nota1 + nota2 + nota3) / 3.0;
 
         //2. CONVERSIÓN DE ESTRECHAMIENTO (casting explícito)
-        //Convertimos la media double a int: se truncan los decimales.
+        //Al convertir la media de double a int, se descarta la parte decimal.
         //No es un redondeo, y puede perderse información.
         notaSeneca = (int) media;
 
@@ -51,7 +51,7 @@ public class EjemploConversionDatos {
         System.out.println("");
 
         //Sumar 0.5 y truncar sirve para redondear números positivos habituales.
-        //No es una solución general para los negativos: usa Math.round().
+        //Para redondear también valores negativos al entero más próximo se puede usar Math.round().
         System.out.println("REDONDEO DE LA MEDIA AL ENTERO MÁS PRÓXIMO:");
         notaSeneca = (int) (media + 0.5);
         System.out.println("notaSeneca = " + notaSeneca);
@@ -60,12 +60,12 @@ public class EjemploConversionDatos {
         //3. CASO ESPECIAL: CARACTERES Y ENTEROS
         System.out.println("");
         System.out.println("------------------- CASO ESPECIAL -------------------");
-        //Un char se puede asignar a int: obtenemos su valor Unicode.
+        //Al asignar un char a un int se obtiene el valor numérico de su unidad UTF-16.
         System.out.println("CONVERSIÓN DEL CARÁCTER a A UN ENTERO (VALOR UNICODE)");
         System.out.println("c = " + c);
 
         //Un entero constante válido puede asignarse a char (110 = 'n').
-        //Con una variable int, normalmente usamos casting explícito.
+        //Para asignar una variable int a un char se requiere un casting explícito.
         System.out.println("CONVERSIÓN DEL VALOR ENTERO 110 A SU CARÁCTER UNICODE");
         System.out.println("caracter = " + caracter);
         int codigo = 65;

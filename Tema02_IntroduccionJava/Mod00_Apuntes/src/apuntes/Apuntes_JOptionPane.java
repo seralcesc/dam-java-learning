@@ -93,14 +93,14 @@ import javax.swing.JOptionPane;
  *
  * EJEMPLO EJECUTABLE
  * ------------------------------------------------------------
- * Ejecuta este archivo. Pide nombre, edad y altura y muestra
- * los resultados en ventanas, con comprobación básica de
- * cancelación, campos vacíos y números inválidos.
+ * El ejemplo pide el nombre, la edad y la altura mediante diálogos.
+ * Antes de mostrar los resultados, comprueba si se ha cancelado la entrada,
+ * si se ha dejado un campo vacío o si un número es inválido.
  *
- * Se incluye try/catch SOLO para enseñar qué ocurre con las
- * entradas no numéricas. Si todavía no has estudiado las
- * excepciones, céntrate primero en las líneas parseInt y
- * parseDouble; el manejo de errores puede quedar pendiente.
+ * Integer.parseInt y Double.parseDouble convierten el texto en números.
+ * Cuando el texto tiene un formato numérico inválido, la conversión lanza
+ * NumberFormatException. El bloque catch permite mostrar un mensaje
+ * de error en una ventana.
  */
 public class Apuntes_JOptionPane {
 

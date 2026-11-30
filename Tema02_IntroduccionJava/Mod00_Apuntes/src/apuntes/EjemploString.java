@@ -35,8 +35,8 @@ public class EjemploString {
         for (int i = 0; i < otraPalabra.length(); i++) {
             System.out.printf("Posición %d: %c%n", i, otraPalabra.charAt(i));
         }
-        // Para recorrer al revés, razona qué índice es el último
-        // y cómo tendría que cambiar el contador en cada vuelta.
+        // El recorrido inverso empieza en el último índice, otraPalabra.length() - 1,
+        // y retrocede una posición en cada vuelta hasta incluir el índice 0.
 
         //4. MAYÚSCULAS Y MINÚSCULAS
         System.out.println("\n4. MAYÚSCULAS Y MINÚSCULAS");
@@ -44,7 +44,7 @@ public class EjemploString {
         System.out.println("Minúsculas: " + otraPalabra.toLowerCase());
         System.out.println("Mayúsculas: " + palabra.toUpperCase());
         // String es inmutable: estos métodos devuelven otro String.
-        // Si quieres guardar el resultado: otraPalabra = otraPalabra.toLowerCase();
+        // Para conservar el resultado se puede reasignar la variable: otraPalabra = otraPalabra.toLowerCase();
 
         //5. COMPARACIÓN DE CADENAS - equals() / equalsIgnoreCase()
         System.out.println("\n5. COMPARAR CADENAS");
@@ -52,8 +52,8 @@ public class EjemploString {
         String b = "java";
         System.out.println("equals(): " + a.equals(b));                  // false
         System.out.println("equalsIgnoreCase(): " + a.equalsIgnoreCase(b)); // true
-        // Para comparar el CONTENIDO de String utiliza equals(), NO ==.
-        // == compara referencias a objetos, no el texto de forma fiable.
+        // El método equals() compara el contenido de dos cadenas.
+        // El operador == comprueba si ambas referencias apuntan al mismo objeto.
 
         //6. EXTRAER UNA PARTE - substring()
         System.out.println("\n6. EXTRAER FRAGMENTOS");
@@ -67,7 +67,7 @@ public class EjemploString {
         System.out.println("\n7. SUSTITUIR TEXTO");
         System.out.println("casa -> " + "casa".replace('a', 'o'));
         System.out.println("Hola Java -> " + "Hola Java".replace("Java", "mundo"));
-        // Con char usa comillas simples; con String, dobles.
+        // Los literales de tipo char llevan comillas simples y los de tipo String, dobles.
 
         //8. ELIMINAR ESPACIOS AL PRINCIPIO Y AL FINAL - trim()
         System.out.println("\n8. ELIMINAR ESPACIOS EXTREMOS");
@@ -112,10 +112,9 @@ public class EjemploString {
         // 'a' y 'á' son caracteres diferentes (también 'a' y 'A').
 
         //13. RECORDATORIO PARA EJERCICIOS DE PALABRAS Y PÁRRAFOS
-        // Invertir una palabra: piensa cómo recorrer índices de final a inicio.
-        // Palíndromos: compara una cadena con otra o caracteres de los extremos.
-        // Contar vocales: recorre con charAt(), comprueba cada letra y cuenta.
-        // Si necesitas ignorar mayúsculas, puedes normalizar con toLowerCase().
-        // ¡Estos ejercicios NO están resueltos aquí!
+        // Para invertir una palabra, se añaden sus caracteres del último al primero.
+        // En un palíndromo, los caracteres situados a igual distancia de los extremos coinciden.
+        // Para contar vocales, se recorre la cadena con charAt() y se incrementa el contador por cada vocal.
+        // La conversión con toLowerCase() permite aplicar la misma comprobación a las vocales mayúsculas y minúsculas.
     }
 }

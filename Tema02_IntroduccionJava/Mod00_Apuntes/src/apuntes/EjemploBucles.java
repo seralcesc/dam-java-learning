@@ -16,7 +16,7 @@ package apuntes;
  * su condición también puede depender de valores que cambian al ejecutar.
  *
  * Los ejemplos utilizan datos fijos para ejecutarse sin pedir entradas.
- * Consulta cada sección por separado durante los ejercicios.
+ * Cada sección ilustra un uso concreto del bucle.
  *
  * REFERENCIAS:
  * https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html
@@ -58,9 +58,9 @@ public class EjemploBucles {
          *     edad = sc.nextInt();
          * } while (edad < 0 || edad > 120);
          *
-         * Repetimos MIENTRAS el dato sea incorrecto.
+         * La lectura se repite mientras la edad esté fuera del intervalo de 0 a 120.
          * El || expresa que basta con incumplir uno de los límites.
-         * Para usar la plantilla, importa java.util.Scanner.
+         * La plantilla requiere importar java.util.Scanner.
          * Presupone una entrada entera; letras producirían InputMismatchException.
          */
 
@@ -92,7 +92,7 @@ public class EjemploBucles {
         for (int i = 0; i < texto.length(); i++) {
             System.out.printf("Posición %d: %c%n", i, texto.charAt(i));
         }
-        // Índices: 0, 1, 2 y 3. Usa < length(), no <= length().
+        // Los índices de "Java" van de 0 a 3. La condición i < texto.length() incluye el último carácter.
         // String utiliza length() con paréntesis.
 
         //6. FOR-EACH: ELEMENTOS EN LUGAR DE ÍNDICES
@@ -115,9 +115,9 @@ public class EjemploBucles {
             System.out.printf("Índice %d: %d%n", i, numeros[i]);
         }
         // Un array utiliza length sin paréntesis.
-        // Usa el for tradicional cuando necesitas posición, paso o recorrido inverso.
-        // for-each también funciona con colecciones Iterable, que se verán después.
-        // No puedes escribir "for (char letra : texto)" sobre un String directamente.
+        // El for tradicional permite acceder al índice, variar el paso y recorrer el array en orden inverso.
+        // El for-each también admite objetos que implementan Iterable.
+        // Para recorrer un String con for-each se puede obtener un array de caracteres con toCharArray().
 
         //8. ASIGNAR A LA VARIABLE DEL FOR-EACH NO REEMPLAZA EL ELEMENTO
         System.out.println("\n8. FOR-EACH Y MODIFICACIONES");
@@ -129,11 +129,11 @@ public class EjemploBucles {
             System.out.print(numero + " ");
         }
         System.out.println();
-        // Sigue siendo 10, 20, 30: reasignamos la variable local, no el array.
+        // El array conserva 10, 20 y 30 porque la asignación solo modifica la variable local.
         // Con objetos, esa variable contiene una referencia:
         // se puede modificar el objeto si es mutable, pero reasignar la variable
         // tampoco reemplaza el elemento de la colección o array.
-        // Para sustituir enteros del array, usa el índice:
+        // Para sustituir un elemento del array, se asigna el nuevo valor en su índice.
         for (int i = 0; i < numeros.length; i++) {
             numeros[i] *= 2;
         }
@@ -188,8 +188,8 @@ public class EjemploBucles {
         }
         // Salida: 1, 2, 4, 5.
         // En for se ejecuta la actualización antes de comprobar otra vez.
-        // En while se vuelve directamente a comprobar la condición:
-        // cuidado si continue impide actualizar una variable necesaria.
+        // En un while, continue devuelve el control a la condición. Si se omite
+        // la actualización del contador, el bucle puede repetirse indefinidamente.
 
         //12. BUCLES ANIDADOS
         System.out.println("\n12. BUCLES ANIDADOS");
@@ -208,7 +208,7 @@ public class EjemploBucles {
         boolean encontrado = false;
         while (!encontrado && intentos < 3) {
             intentos++;
-            // Simulamos que el hallazgo ocurre en el segundo intento.
+            // En este ejemplo, la búsqueda tiene éxito en el segundo intento.
             encontrado = intentos == 2;
         }
         System.out.println("Intentos realizados: " + intentos); // 2

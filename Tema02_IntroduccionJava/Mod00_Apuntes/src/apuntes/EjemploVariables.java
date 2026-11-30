@@ -75,7 +75,7 @@ public class EjemploVariables {
         System.out.println("HORAS_CLASE = " + HORAS_CLASE);
         System.out.println("Cada jornada lectiva tiene "+HORAS_CLASE+ " horas");
 
-        //Sumamos 1 a la variable enteroCorto
+        //Se suma 1 a la variable enteroCorto.
         //Al estar en el límite superior de su rango,
         //el resultado será el límite inferior
         System.out.println("");
@@ -94,7 +94,7 @@ public class EjemploVariables {
 
         }
 
-//        System.out.println("No puedo imprimir el valor de i fuera del bucle");
+        // La variable i solo existe dentro del for. La instrucción siguiente, fuera del bucle, no compilaría.
 //        System.out.println("i = " + i);
 
     }

@@ -13,9 +13,9 @@ import java.util.InputMismatchException;
 */
 
 /*-------------------------------------------------------------------------
-En este caso, estamos tratando un error en tiempo de ejecución, ya que no
-sabemos lo que el usuario va a introducir por consola. Debemos garantizar
-que nos facilita el tipo de datos correcto y evitar que se rompa el programa
+Si un dato de la consola tiene un tipo distinto del esperado, Scanner lanza
+InputMismatchException. El bloque catch descarta el resto de la línea
+y el bucle vuelve a solicitar los datos.
 */
 
 /**
