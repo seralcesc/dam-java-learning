@@ -102,7 +102,7 @@ import javax.swing.JOptionPane;
  * NumberFormatException. El bloque catch permite mostrar un mensaje
  * de error en una ventana.
  */
-public class Apuntes_JOptionPane {
+public class Ejemplo_JOptionPane {
 
     public static void main(String[] args) {
         String nombre = JOptionPane.showInputDialog(null, "Introduce tu nombre:");
