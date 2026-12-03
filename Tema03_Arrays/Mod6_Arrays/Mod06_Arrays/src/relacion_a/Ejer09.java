@@ -81,14 +81,13 @@ public class Ejer09 {
         Scanner sc = new Scanner(System.in);
 
         final int TAMAÑO = 100;
-        int valor, numero, cont;
+        int valor, cont;
 
         cont = 0;
 
         int[] numeros = new int[TAMAÑO];
         for (int i = 0; i < numeros.length; i++) {
-            numero = (int) (Math.random() * 10) + 1;
-            numeros[i] = numero;
+            numeros[i] = (int) (Math.random() * 10) + 1;
         }
 
         System.out.println("¿Qué número buscas?");
