@@ -2,68 +2,15 @@ package relacion_a;
 
 import java.util.Scanner;
 
-
-
-// <editor-fold defaultstate="collapsed" desc="RECORDATORIOS NETBEANS / JAVA">
-/*
- * ========== RECORDATORIOS NETBEANS / JAVA ==========
- *
- * EDICIÓN:
- * --------
- * Home + Shift + End   : Seleccionar línea completa
- * Alt + Shift + Flecha : Desplazar línea seleccionada
- * Ctrl + E             : Eliminar línea actual
- * Ctrl + 7             : Comentar o descomentar (Tambiém Ctrl + Shift + C)
- * Alt + Shift + F      : Formatear y aplicar sangría
- * Ctrl + R             : (sobre la variable) Cambia el nombre a todas las variables iguales
- *
- * AYUDAS:
- * -------
- * Ctrl + Shift + I   : Corregir y añadir imports
- * Alt + Shift + I    : Importar clase seleccionada
- * Ctrl + Espacio     : Autocompletado
- * Alt + Insert       : Generar código
- * Shift + F6         : Ejecutar archivo actual
- * scaner + Tab       : Crear Scanner sc con import automático
- *
- * STRING.FORMAT:
- * --------------
- * println()        | System.out.println("Texto" + variable);       |    Mostrar texto y valores
- * printf()         | System.out.printf("Texto %.2f%n", variable);  |    Mostrar texto con formato
- * String.format()	| String.format("Texto %.2f", variable);        |    Crear un String formateado
- *
- * %d       entero
- * %f       decimal (6 decimales por defecto)
- * %.1f     decimal (con 1 decimal)
- * %.2f     decimal (con 2 decimales)
- * %03d     Mínimo 3 posiciones, rellenando con ceros	(005)
- * %s       cadena de texto
- * %c       char
- * %n       salto de linea (printf no lo hace por defecto)
- * \t       tabulación
- * \n       Salto de línea (print o println)
- * \'       Mostrar comilla simple '
- * %%       muestra el símbolo %
- * \"       \"Teclado\" => "Teclado"
- *
- * ARRAYS:
- * -------
- * java.util.Arrays
- *
- * ELIMINAR ESTE BLOQUE ANTES DE ENTREGAR.
- * ====================================================
- */
-// </editor-fold>
-
 /**
  * ================================================
- *               PROGRAMACIÓN / JAVA
+ * PROGRAMACIÓN / JAVA
  * ================================================
  *
  * MÓDULO:     [6]
  * RELACIÓN:   [A]
- * EJERCICIO:   [10]
- * FECHA:        03/12/2026
+ * EJERCICIO:  [10]
+ * FECHA:      03/12/2026
  *
  * ------------------------------------------------
  * ENUNCIADO
@@ -78,40 +25,68 @@ import java.util.Scanner;
  * AUTOR: Sergio Alcántara Escudero
  * ================================================
  */
-
 public class Ejer10 {
 
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
 
-        double sumaAlturas, media;
-        int cont, longitud;
+        double sumaAlturas, media, max, min, valor;
+        int contSuperior, contInferior, n;
 
         sumaAlturas = 0;
+        min = 0;
+        max = 0;
+        contInferior = 0;
+        contSuperior = 0;
 
-        System.out.println("¿Cuántas alturas quieres almacenar?");
-        longitud = sc.nextInt();
+        do {
+            System.out.println("¿Cuántas alturas quieres almacenar?");
+            n = sc.nextInt();
+            if (n <= 0) {
+                System.out.println("El valor introducido no puede ser menor de 1.");
+            }
+        } while (n <= 0);
 
-        double [] alturas = new double [longitud];
+        double[] alturas = new double[n];
 
         for (int i = 0; i < alturas.length; i++) {
             do {
-                System.out.println(String.format("Introduce altura %02d | %d: ", i + 1, longitud));
-                alturas[i] = sc.nextDouble();
+                System.out.println(String.format("Introduce altura %d | %d: ", i + 1, n));
+                valor = sc.nextDouble();
+                alturas[i] = valor;
                 if (alturas[i] <= 0) {
                     System.out.println("La altura debe ser mayor de 0.");
                 }
-            } while (alturas[i] > 0);
+            } while (alturas[i] <= 0);
+            if (i == 0) {
+                min = alturas[i];
+                max = alturas[i];
+            } else {
+                min = Math.min(min, alturas[i]);
+                max = Math.max(max, alturas[i]);
+            }
 
             sumaAlturas += alturas[i];
+        } // for
 
+        media = sumaAlturas / n;
+
+        for (double altura : alturas) {
+            if (altura < media) {
+                contInferior++;
+            } else if (altura > media) {
+                contSuperior++;
+            }
         }
 
-
-
-
-
+        System.out.println(String.format("Altura media: %.2f m.", media));
+        System.out.println(String.format("Altura máxima registrada: %.2f m.", max));
+        System.out.println(String.format("Altura mínima registrada: %.2f m.", min));
+        System.out.println(String.format("Personas que que miden por encima de la media: %d",
+                contSuperior));
+        System.out.println(String.format("Personas que que miden por debajo de la media: %d",
+                contInferior));
     } // main
 
 } // class
