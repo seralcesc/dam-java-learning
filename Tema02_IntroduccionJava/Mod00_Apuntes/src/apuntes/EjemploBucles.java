@@ -7,9 +7,9 @@ package apuntes;
  * Repite instrucciones mientras se cumple una condición o recorre elementos.
  *
  * GUÍA DE ELECCIÓN:
- * while    -> comprobar antes de entrar; puede no ejecutarse ninguna vez.
+ * while -> comprobar antes de entrar; puede no ejecutarse ninguna vez.
  * do-while -> realizar una acción al menos una vez y comprobar después.
- * for      -> agrupar inicialización, condición y actualización.
+ * for -> agrupar inicialización, condición y actualización.
  * for-each -> recorrer directamente elementos de un array o un Iterable.
  *
  * for no exige conocer de antemano el número de vueltas:
@@ -63,7 +63,6 @@ public class EjemploBucles {
          * La plantilla requiere importar java.util.Scanner.
          * Presupone una entrada entera; letras producirían InputMismatchException.
          */
-
         //3. FOR: INICIALIZACIÓN; CONDICIÓN; ACTUALIZACIÓN
         System.out.println("\n3. FOR ASCENDENTE");
         for (int i = 1; i <= 3; i++) {
@@ -108,6 +107,19 @@ public class EjemploBucles {
         // numero recibe el siguiente elemento automáticamente.
         // No se escriben inicialización, condición ni incremento.
         // Es una forma de for; NO existe una palabra reservada "foreach".
+
+        // Para imprimir un for-each con comas entre los números, menos en el último, se puede hacer de la siguiente manera:
+        // int[] numeros = {10, 20, 30, 40};
+        boolean esPrimero = true;
+
+        for (int num : numeros) {
+            if (!esPrimero) {
+                System.out.print(", "); // Imprime la coma ANTES de cada número (excepto el primero)
+            }
+            System.out.print(num);
+            esPrimero = false;
+        }
+        System.out.println(); // Salto de línea final opcional
 
         //7. EL MISMO ARRAY CON FOR TRADICIONAL
         System.out.println("\n7. FOR CON ÍNDICE");

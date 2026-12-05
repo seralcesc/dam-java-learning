@@ -1,17 +1,19 @@
+package apuntes;
+
 import java.util.Arrays;
 
 /**
- * ============================================================
+ * ==================================================================================
  *  PROGRAMACION / JAVA - UNIDAD 6: ARRAYS
  *  APUNTES: METODOS DE LA CLASE java.util.Arrays
- * ============================================================
- *
- * Basado en el material de clase "arrays.pdf", paginas 24-26.
- * Metodos que aparecen en esos apuntes:
- *   1. Arrays.fill()         -> Rellenar elementos.
- *   2. Arrays.equals()       -> Comparar el contenido de dos arrays.
- *   3. Arrays.sort()         -> Ordenar elementos de menor a mayor.
- *   4. Arrays.binarySearch() -> Buscar en un array ordenado.
+ * ==================================================================================
+ *  METODO                          PARA QUE SIRVE                   MODIFICA ARRAY
+ *   Arrays.fill(a, x)         ->    Rellena el array con x                 SI
+ *   Arrays.equals(a, b)       ->    Compara el contenido de 2 arrays       NO
+ *   Arrays.sort(a)            ->    Ordenar elementos de menor a mayor.    SI
+ *   Arrays.binarySearch(a, x) ->    Buscar en un array ordenado.           NO
+ *   Arrays.toString(a)        ->    Muestra array 1D como texto            NO
+ *   Arrays.deepToString(a)    ->    Muestra arrays multidim.               NO
  *
  * IMPORTACION NECESARIA:
  *   import java.util.Arrays;
@@ -19,11 +21,19 @@ import java.util.Arrays;
  * Arrays es una clase de java.util. Sus metodos son estaticos:
  * se llaman con Arrays.metodo(...) y no requieren "new Arrays()".
  *
- * Este archivo es EJECUTABLE: Shift + F6 en NetBeans.
- * Cada seccion incluye sintaxis, explicacion y una prueba.
+ * IMPORTANTE:
+ * 1. Los indices de un array comienzan en 0.
+ * 2. En los rangos (desde, hasta), 'hasta' NO se incluye.
+ * 3. Antes de binarySearch(), ordenar con sort() si es necesario.
+ * 4. equals() compara contenido; == compara referencias.
+ * 5. fill() y sort() modifican el array existente.
+ * 6. toString() convierte el contenido de un array 1D en un String.
+ * 7. deepToString() permite visualizar arrays multidimensionales.
+ * 8. toString() y deepToString() NO modifican los valores originales.
  *
- * ============================================================
+ * ==================================================================================
  */
+
 public class EjemploMetodosArrays {
 
     public static void main(String[] args) {
@@ -33,6 +43,7 @@ public class EjemploMetodosArrays {
         // ========================================================
         // Escribe el mismo valor en TODAS las posiciones.
         // MODIFICA el array original. No devuelve otro array.
+        // ========================================================
 
         int[] valores = new int[6];
         Arrays.fill(valores, 9);
@@ -52,6 +63,7 @@ public class EjemploMetodosArrays {
         // Devuelve true si ambos arrays tienen la misma longitud
         // y los mismos valores EN EL MISMO ORDEN; si no, false.
         // NO modifica ninguno de los arrays.
+        // ========================================================
 
         int[] a = {1, 2, 3};
         int[] b = {1, 2, 3};
@@ -71,6 +83,7 @@ public class EjemploMetodosArrays {
         // ========================================================
         // Ordena de menor a mayor (orden ascendente).
         // MODIFICA el array original; no crea una copia.
+        // ========================================================
 
         int[] desordenados = {4, 5, 2, 3, 7, 8};
         Arrays.sort(desordenados);
@@ -94,6 +107,7 @@ public class EjemploMetodosArrays {
         // Si lo encuentra, devuelve su indice (empezando en 0).
         // Si no lo encuentra, devuelve un numero NEGATIVO.
         // NO modifica el array.
+        // ========================================================
 
         int[] numeros = {8, 3, 12, 1, 5};
         Arrays.sort(numeros); // Paso imprescindible si no esta ordenado.
@@ -116,25 +130,79 @@ public class EjemploMetodosArrays {
         //   El resultado negativo NO tiene por que ser -1.
         //   Si hay repetidos, no se garantiza cual de sus indices devuelve.
 
-        // ========================================================
-        // TABLA RESUMEN PARA EL EXAMEN
-        // ========================================================
-        // METODO                  PARA QUE SIRVE       MODIFICA ARRAY
-        // Arrays.fill(a, x)       Rellena con x          SI
-        // Arrays.equals(a, b)     Compara contenidos     NO
-        // Arrays.sort(a)          Ordena ascendente      SI
-        // Arrays.binarySearch(a,x) Busca x ordenado       NO
+        // ============================================================
+        // 5. Arrays.toString() - MOSTRAR UN ARRAY
+        // ============================================================
         //
-        // MUY IMPORTANTE:
-        //  1. Los indices de un array comienzan en 0.
-        //  2. En los rangos (desde, hasta), 'hasta' NO se incluye.
-        //  3. Antes de binarySearch(), ordenar con sort() si es necesario.
-        //  4. equals() compara contenido; == compara referencias.
-        //  5. fill() y sort() modifican el array existente.
+        // Convierte el contenido de un array unidimensional en un String,
+        // permitiendo mostrar todos sus elementos sin utilizar bucles.
         //
-        // NOTA: Arrays.toString(array), usado para mostrar ejemplos,
-        // permite imprimir el array como [1, 2, 3]. Es una utilidad
-        // adicional; NO es uno de los cuatro metodos de las paginas
-        // 24-26 del material de examen proporcionado.
+        // SINTAXIS:
+        // Arrays.toString(nombreArray);
+        //
+        // IMPORTANTE:
+        // - Devuelve un String, no modifica el array original.
+        // - Muestra los elementos entre corchetes y separados por comas.
+        // - Funciona con arrays de int, double, char, String, etc.
+        // - Es necesario importar java.util.Arrays.
+        // ============================================================
+
+        // ------------------------------------------------------------
+        // EJEMPLO 1: MOSTRAR UN ARRAY DE ENTEROS
+        // ------------------------------------------------------------
+        int[] numeross = {10, 20, 30, 40, 50};
+        System.out.println(Arrays.toString(numeross));
+        // Resultado: [10, 20, 30, 40, 50]
+
+
+        // ------------------------------------------------------------
+        // EJEMPLO 2: MOSTRAR UN ARRAY DE DECIMALES
+        // ------------------------------------------------------------
+        double[] precios = {12.5, 8.75, 20.0};
+        System.out.println(Arrays.toString(precios));
+        // Resultado: [12.5, 8.75, 20.0]
+
+
+        // ------------------------------------------------------------
+        // EJEMPLO 3: MOSTRAR UN ARRAY DE STRINGS
+        // ------------------------------------------------------------
+        String[] nombres = {"Ana", "Luis", "Pedro"};
+        System.out.println(Arrays.toString(nombres));
+        // Resultado: [Ana, Luis, Pedro]
+
+
+        // ------------------------------------------------------------
+        // EJEMPLO 4: MOSTRAR UN ARRAY DESPUÉS DE MODIFICARLO
+        // ------------------------------------------------------------
+        int[] valoress = {5, 2, 9, 1, 7};
+        System.out.println("Original: " + Arrays.toString(valores));
+        Arrays.sort(valoress);
+        System.out.println("Ordenado: " + Arrays.toString(valores));
+        // Resultado:
+        // Original: [5, 2, 9, 1, 7]
+        // Ordenado: [1, 2, 5, 7, 9]
+
+
+        // ------------------------------------------------------------
+        // EJEMPLO 5: DIFERENCIA ENTRE IMPRIMIR EL ARRAY Y SU CONTENIDO
+        // ------------------------------------------------------------
+        int[] datos = {1, 2, 3};
+        System.out.println(datos);
+        // Muestra una representación de la referencia del array,
+        // NO sus elementos.
+        System.out.println(Arrays.toString(datos));
+        // Resultado: [1, 2, 3]
+
+        // ------------------------------------------------------------
+        // RECORDATORIO
+        // ------------------------------------------------------------
+        // Arrays.toString(array)  -> Arrays unidimensionales.
+        //
+        // Arrays.deepToString(array) -> Arrays multidimensionales.
+        // Ejemplo con una matriz:
+        // int[][] matriz = {{1, 2}, {3, 4}};
+        // System.out.println(Arrays.deepToString(matriz));
+        // Resultado: [[1, 2], [3, 4]]
+        // ------------------------------------------------------------
     }
 }
