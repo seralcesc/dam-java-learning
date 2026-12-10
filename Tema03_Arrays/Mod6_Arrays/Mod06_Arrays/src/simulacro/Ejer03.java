@@ -109,7 +109,7 @@ public class Ejer03 {
         }
 
         System.out.println(Arrays.toString(progresion));
-System.out.printf("Suma total: %.2f%n", suma);
+        System.out.printf("Suma total: %.2f%n", suma);
 
 
     } // main
