@@ -51,7 +51,7 @@ public class Ejer01 {
 		System.out.println();
 
 		System.out.println("¿Qué nombre buscas?");
-		buscar = sc.nextLine();
+		buscar = sc.nextLine().trim();
 		for (int i = 0; i < nombres.length; i++) {
 			if (buscar.equalsIgnoreCase(nombres[i])) {
                 presente = true;
@@ -70,6 +70,8 @@ public class Ejer01 {
                     }
                 }
             }
+        } else {
+            System.out.printf("El nombre %s no se encuentra en el listado.%n", buscar);
         }
 
 	} // main
