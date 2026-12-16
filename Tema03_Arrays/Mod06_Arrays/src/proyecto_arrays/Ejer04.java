@@ -2,68 +2,15 @@ package proyecto_arrays;
 
 import java.util.Scanner;
 
-
-
-// <editor-fold defaultstate="collapsed" desc="RECORDATORIOS NETBEANS / JAVA">
-/*
- * ========== RECORDATORIOS NETBEANS / JAVA ==========
- *
- * EDICIÓN:
- * --------
- * Home + Shift + End   : Seleccionar línea completa
- * Alt + Shift + Flecha : Desplazar línea seleccionada
- * Ctrl + E             : Eliminar línea actual
- * Ctrl + 7             : Comentar o descomentar (Tambiém Ctrl + Shift + C)
- * Alt + Shift + F      : Formatear y aplicar sangría
- * Ctrl + R             : (sobre la variable) Cambia el nombre a todas las variables iguales
- *
- * AYUDAS:
- * -------
- * Ctrl + Shift + I   : Corregir y añadir imports
- * Alt + Shift + I    : Importar clase seleccionada
- * Ctrl + Espacio     : Autocompletado
- * Alt + Insert       : Generar código
- * Shift + F6         : Ejecutar archivo actual
- * scaner + Tab       : Crear Scanner sc con import automático
- *
- * STRING.FORMAT:
- * --------------
- * println()        | System.out.println("Texto" + variable);       |    Mostrar texto y valores
- * printf()         | System.out.printf("Texto %.2f%n", variable);  |    Mostrar texto con formato
- * String.format()	| String.format("Texto %.2f", variable);        |    Crear un String formateado
- *
- * %d       entero
- * %f       decimal (6 decimales por defecto)
- * %.1f     decimal (con 1 decimal)
- * %.2f     decimal (con 2 decimales)
- * %03d     Mínimo 3 posiciones, rellenando con ceros	(005)
- * %s       cadena de texto
- * %c       char
- * %n       salto de linea (printf no lo hace por defecto)
- * \t       tabulación
- * \n       Salto de línea (print o println)
- * \'       Mostrar comilla simple '
- * %%       muestra el símbolo %
- * \"       \"Teclado\" => "Teclado"
- *
- * ARRAYS:
- * -------
- * java.util.Arrays
- *
- * ELIMINAR ESTE BLOQUE ANTES DE ENTREGAR.
- * ====================================================
- */
-// </editor-fold>
-
 /**
  * ================================================
- *               PROGRAMACIÓN / JAVA
+ * PROGRAMACIÓN / JAVA
  * ================================================
  *
- * MÓDULO:     [6]
- * RELACIÓN:   [SIMULACRO]
- * EJERCICIO:  [04]
- * FECHA:      16/12/2026
+ * MÓDULO:    [6]
+ * RELACIÓN:  [SIMULACRO]
+ * EJERCICIO: [04]
+ * FECHA:     16/12/2026
  *
  * ------------------------------------------------
  * ENUNCIADO
@@ -77,54 +24,59 @@ import java.util.Scanner;
  * AUTOR: Sergio Alcántara Escudero
  * ================================================
  */
-
 public class Ejer04 {
 
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
 
-        int posicionLarga, posicionCorta, longitudLarga, longitudCorta;
-        String palabraLarga, palabraCorta, palabra;
+        int posicionLarga, posicionCorta, posicionAux, longitudLarga, longitudCorta, longitudAux;
+        String palabraLarga, palabraCorta, palabraAux;
         final int TOTAL_PALABRAS = 7;
-        String [] contenedor = new String [TOTAL_PALABRAS];
+        String[] contenedor = new String[TOTAL_PALABRAS];
 
         posicionLarga = 0;
         posicionCorta = 0;
+        posicionAux = 0;
         longitudLarga = 0;
         longitudCorta = 0;
+        longitudAux = 0;
         palabraLarga = "";
         palabraCorta = "";
-
+        palabraAux = "";
 
         System.out.println("Introduce las palabras: ");
         for (int i = 0; i < contenedor.length; i++) {
-            System.out.println("Palabra " + (i+1) + ": ");
+            System.out.println("Palabra " + (i + 1) + ": ");
             contenedor[i] = sc.next().trim();
-            if (i == 0){
-                posicionLarga = i;
+            if (i == 0) {
                 posicionCorta = i;
-                longitudLarga = contenedor[i].length();
+                posicionLarga = i;
                 longitudCorta = contenedor[i].length();
-                palabraLarga = contenedor[i];
+                longitudLarga = contenedor[i].length();
                 palabraCorta = contenedor[i];
+                palabraLarga = contenedor[i];
 
             } else {
-                if (contenedor[i].length() == palabraLarga.length()) {
-                    posicionLarga = i;
-                    longitudLarga = contenedor[i].length();
-                    palabraLarga = contenedor[i];
+                if (contenedor[i].length() < palabraCorta.length()) {
+                    posicionCorta = i;
+                    longitudCorta = contenedor[i].length();
+                    palabraCorta = contenedor[i];
                 } else if (contenedor[i].length() > palabraLarga.length()) {
                     posicionLarga = i;
                     longitudLarga = contenedor[i].length();
                     palabraLarga = contenedor[i];
-                } else {
-                    posicionCorta = i;
-                    longitudCorta = contenedor[i].length();
-                    palabraCorta = contenedor[i];
                 }
             }
         }
+
+        System.out.printf("La palabra más corta que aparece es %s, "
+                + "tiene %d carácteres, "
+                + "y está en la posición %d.%n", palabraCorta, longitudCorta, posicionCorta+1);
+
+        System.out.printf("La palabra más larga que aparece es %s, "
+                + "tiene %d carácteres, "
+                + "y está en la posición %d.%n", palabraLarga, longitudLarga, posicionLarga);
 
     } // main
 
