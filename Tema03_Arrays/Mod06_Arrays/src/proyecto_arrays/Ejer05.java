@@ -3,7 +3,6 @@ package proyecto_arrays;
 import java.util.Scanner;
 
 
-
 /**
  * ================================================
  * PROGRAMACIÓN / JAVA
@@ -19,9 +18,9 @@ import java.util.Scanner;
  * ------------------------------------------------
  *
  * Crea una matriz de​​ 4 ​​filas por​​ 5 ​​columnas de enteros (​​int[]​[]​​) para representar la​
- * ​ocupación de un aula (0 ​​= libre, ​​1 ​​= ocupado). Rellénala por teclado (validando que solo sea​ ​​0
- * ó 1​)​, muéstrala en forma de cuadrícula alineada y calcula cuántas plazas libres hay en​ ​total
- * y cuántas en cada fila.​
+ * ​ocupación de un aula (0 ​​= libre, ​​1 ​​= ocupado). Rellénala por teclado (validando que
+ * solo sea​ ​​0 ó 1​)​, muéstrala en forma de cuadrícula alineada y calcula cuántas plazas
+ * libres hay en​ ​total y cuántas en cada fila.​
  *
  * ------------------------------------------------
  * AUTOR: Sergio Alcántara Escudero

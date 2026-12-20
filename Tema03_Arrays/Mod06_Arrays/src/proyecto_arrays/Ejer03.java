@@ -9,7 +9,7 @@ import java.util.Scanner;
  * ================================================
  *
  * MÓDULO:     [6]
- * RELACIÓN:   [SIMULACRO]
+ * RELACIÓN:   [PROYECTO ARRAYS]
  * EJERCICIO:  [03]
  * FECHA:      16/12/2026
  *

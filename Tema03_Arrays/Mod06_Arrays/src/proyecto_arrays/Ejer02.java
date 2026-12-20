@@ -10,7 +10,7 @@ import java.util.Arrays;
  * ================================================
  *
  * MÓDULO:     [6]
- * RELACIÓN:   [SIMULACRO]
+ * RELACIÓN:   [PROYECTO ARRAYS]
  * EJERCICIO:  [02]
  * FECHA:      15/12/2026
  *
