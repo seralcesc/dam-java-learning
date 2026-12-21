@@ -35,8 +35,12 @@ public class Ejer10 {
         Scanner sc = new Scanner(System.in);
 
         String[] productos = {"Teclado", "Ratón", "Monitor", "Impresora"};
-        int [][] stock = new int[4][3];
-        int total, mayorStock;
+        int [][] stock = new int[productos.length][3];
+        int total, mayorStock, posicion;
+
+        total = 0;
+        posicion = 0;
+        mayorStock = 0;
 
         // rellenar stock
         System.out.println("INTRODUCCIÓN DE CANTIDADES:");
@@ -61,7 +65,16 @@ public class Ejer10 {
                 total += stock[i][j];
             }
             System.out.printf("%s: %d unidades%n", productos[i], total);
+            if (total > mayorStock) {
+                mayorStock = total;
+                posicion = i;
+            }
         }
+        System.out.println();
+
+        System.out.println("MAYOR STOCK DISPONIBLE:");
+        System.out.printf("Producto: %s | Total unidades: %d%n",
+            productos[posicion], mayorStock);
 
 
     } // main
